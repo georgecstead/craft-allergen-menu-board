@@ -1,0 +1,23 @@
+/* Allergen Menu Board — plain, theme-friendly styles. Override freely. */
+.amb-widget { max-width: 44rem; }
+.amb-filters fieldset { border: 1px solid #d6d3d1; border-radius: .5rem; margin: 1rem 0; padding: .75rem 1rem; }
+.amb-filters label { display: inline-block; margin: 0 1rem .4rem 0; }
+.amb-filters input[type="search"] { display: block; width: 100%; max-width: 22rem; padding: .5rem; margin: .25rem 0 1rem; }
+.amb-count { font-weight: 600; }
+.amb-items { list-style: none; padding: 0; }
+.amb-item { border-bottom: 1px solid #e7e5e4; padding: .85rem 0; }
+.amb-item-head { display: flex; flex-wrap: wrap; gap: .5rem; align-items: baseline; }
+.amb-price { margin-left: auto; font-weight: 700; white-space: nowrap; }
+.amb-badge { background: #ffedd5; color: #9a3412; border-radius: 999px; padding: .1rem .55rem; font-size: .8em; font-weight: 600; }
+.amb-badge-out { background: #fee2e2; color: #991b1b; }
+.amb-sold-out { opacity: .55; }
+.amb-meta { color: #57534e; margin: .25rem 0; }
+.amb-allergens { color: #991b1b; margin: .25rem 0; font-size: .92em; }
+.amb-may-contain { color: #9a3412; margin: .25rem 0; font-size: .92em; }
+.amb-note { color: #57534e; font-style: italic; }
+.amb-disclaimer { color: #57534e; font-size: .9em; margin-top: 1.5rem; }
+.amb-key { margin-top: 1rem; }
+@media print {
+  .amb-filters, .amb-key { display: none; }
+  .amb-widget { max-width: none; }
+}
