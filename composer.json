@@ -1,0 +1,35 @@
+{
+  "name": "georgecstead/craft-allergen-menu-board",
+  "description": "Restaurant, caf\u00e9 and bakery menu for Craft CMS with the 14 EU allergens, may-contain traces, dietary tags, guest allergen filtering and schema.org Menu JSON-LD. No Craft Commerce needed.",
+  "type": "craft-plugin",
+  "license": "proprietary",
+  "version": "1.0.0",
+  "authors": [
+    {
+      "name": "George C Stead"
+    }
+  ],
+  "require": {
+    "craftcms/cms": "^5.0.0",
+    "php": "^8.2"
+  },
+  "autoload": {
+    "psr-4": {
+      "georgecstead\\allergenmenuboard\\": "src/"
+    }
+  },
+  "support": {
+    "docs": "https://github.com/georgecstead/craft-allergen-menu-board#readme",
+    "issues": "https://github.com/georgecstead/craft-allergen-menu-board/issues",
+    "source": "https://github.com/georgecstead/craft-allergen-menu-board"
+  },
+  "extra": {
+    "name": "Allergen Menu Board",
+    "handle": "allergen-menu-board",
+    "developer": "George C Stead",
+    "description": "Publish a food menu guests can filter by the allergens they must avoid: 14 EU allergens, may-contain traces, dietary tags, calories, sold-out toggles, print view and schema.org Menu JSON-LD. No Commerce, no visitor data stored, no external requests.",
+    "documentationUrl": "https://github.com/georgecstead/craft-allergen-menu-board#readme",
+    "changelogUrl": "https://raw.githubusercontent.com/georgecstead/craft-allergen-menu-board/main/CHANGELOG.md",
+    "class": "georgecstead\\allergenmenuboard\\Plugin"
+  }
+}
