@@ -1,0 +1,58 @@
+{% import '_includes/forms' as forms %}
+
+{{ forms.textField({
+    label: 'Business name',
+    instructions: 'Used in the schema.org Menu name.',
+    name: 'businessName',
+    value: settings.businessName,
+    errors: settings.getErrors('businessName'),
+}) }}
+
+{{ forms.textField({
+    label: 'Currency symbol',
+    name: 'currencySymbol',
+    value: settings.currencySymbol,
+    size: 5,
+    errors: settings.getErrors('currencySymbol'),
+}) }}
+
+{{ forms.textField({
+    label: 'Currency code',
+    instructions: 'ISO 4217 code for schema.org offers, e.g. USD, GBP, EUR.',
+    name: 'currencyCode',
+    value: settings.currencyCode,
+    size: 5,
+    errors: settings.getErrors('currencyCode'),
+}) }}
+
+{{ forms.lightswitchField({
+    label: 'Show calories',
+    name: 'showCalories',
+    on: settings.showCalories,
+    errors: settings.getErrors('showCalories'),
+}) }}
+
+{{ forms.lightswitchField({
+    label: 'Show allergen key',
+    name: 'showAllergenKey',
+    on: settings.showAllergenKey,
+    errors: settings.getErrors('showAllergenKey'),
+}) }}
+
+{{ forms.textareaField({
+    label: 'Menu (JSON)',
+    instructions: 'List of sections: [{"name":"Mains","note":"Served 12–3","items":[{"name":"Grilled Salmon","description":"…","price":16,"allergens":["fish"],"mayContain":["nuts"],"dietary":["gluten-free"],"calories":520,"spicy":0,"chefPick":true,"available":true}]}]. Allergens use the 14 EU codes: celery, gluten, crustaceans, eggs, fish, lupin, milk, molluscs, mustard, nuts, peanuts, sesame, soya, sulphites. Dietary tags: vegetarian, vegan, gluten-free, dairy-free, halal, kosher. Use "variants":[{"label":"Small","price":4},{"label":"Large","price":6}] instead of price for size options. Validation blocks mislabelling such as gluten-free dishes that list gluten.',
+    name: 'menuJson',
+    value: settings.menuJson,
+    rows: 14,
+    errors: settings.getErrors('menuJson'),
+}) }}
+
+{{ forms.textareaField({
+    label: 'Allergen disclaimer',
+    instructions: 'Shown under every menu. Keep it accurate for the kitchen — the plugin displays the information entered here and does not verify recipes.',
+    name: 'disclaimer',
+    value: settings.disclaimer,
+    rows: 4,
+    errors: settings.getErrors('disclaimer'),
+}) }}

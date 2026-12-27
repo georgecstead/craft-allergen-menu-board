@@ -1,0 +1,98 @@
+<section class="amb-widget" data-amb-root
+         data-amb-config="{{ config|json_encode|e('html_attr') }}">
+    <h2>{{ heading }}</h2>
+    <p>{{ intro }}</p>
+
+    <form class="amb-filters" novalidate>
+        <label for="{{ idPrefix }}-search">Search dishes</label>
+        <input id="{{ idPrefix }}-search" name="search" type="search" placeholder="e.g. soup">
+
+        <fieldset>
+            <legend>I must avoid (hides dishes that contain, or may contain, these)</legend>
+            {% for code, label in summary.allergensPresent %}
+                <label>
+                    <input type="checkbox" name="hideAllergens" value="{{ code }}">
+                    {{ label }}
+                </label>
+            {% endfor %}
+        </fieldset>
+
+        <fieldset>
+            <legend>Show only</legend>
+            {% for code, label in dietary %}
+                {% if summary.dietaryCounts[code] > 0 %}
+                    <label>
+                        <input type="checkbox" name="dietary" value="{{ code }}">
+                        {{ label }} ({{ summary.dietaryCounts[code] }})
+                    </label>
+                {% endif %}
+            {% endfor %}
+            <label>
+                <input type="checkbox" name="onlyAvailable" value="1">
+                Available today
+            </label>
+        </fieldset>
+
+        <p class="amb-count" data-amb-count aria-live="polite">
+            Showing {{ menu.shownCount }} of {{ menu.totalCount }} dishes
+        </p>
+        <button type="button" data-amb-print>Print menu</button>
+    </form>
+
+    <div data-amb-menu>
+        {% for section in menu.sections %}
+            <h3>{{ section.name }}</h3>
+            {% if section.note %}<p class="amb-note">{{ section.note }}</p>{% endif %}
+            <ul class="amb-items">
+                {% for item in section.items %}
+                    <li class="amb-item{{ item.available ? '' : ' amb-sold-out' }}">
+                        <div class="amb-item-head">
+                            <strong>{{ item.name }}</strong>
+                            {% if item.chefPick %}<span class="amb-badge">Chef&rsquo;s pick</span>{% endif %}
+                            {% if not item.available %}<span class="amb-badge amb-badge-out">Sold out</span>{% endif %}
+                            <span class="amb-price">
+                                {% if item.variants %}
+                                    {% for variant in item.variants %}
+                                        {{ variant.label }} {{ config.currencySymbol }}{{ variant.price|number_format(2) }}{{ loop.last ? '' : ' · ' }}
+                                    {% endfor %}
+                                {% else %}
+                                    {{ config.currencySymbol }}{{ item.price|number_format(2) }}
+                                {% endif %}
+                            </span>
+                        </div>
+                        {% if item.description %}<p>{{ item.description }}</p>{% endif %}
+                        <p class="amb-meta">
+                            {% if config.showCalories and item.calories is not null %}{{ item.calories }} kcal{% endif %}
+                            {% if item.spicy %} · {% for i in 1..item.spicy %}🌶{% endfor %}{% endif %}
+                            {% for tag in item.dietary %} · {{ dietary[tag] }}{% endfor %}
+                        </p>
+                        {% if item.allergens %}
+                            <p class="amb-allergens">Contains:
+                                {% for code in item.allergens %}{{ allergens[code] }}{{ loop.last ? '' : ', ' }}{% endfor %}
+                            </p>
+                        {% endif %}
+                        {% if item.mayContain %}
+                            <p class="amb-may-contain">May contain:
+                                {% for code in item.mayContain %}{{ allergens[code] }}{{ loop.last ? '' : ', ' }}{% endfor %}
+                            </p>
+                        {% endif %}
+                    </li>
+                {% endfor %}
+            </ul>
+        {% endfor %}
+    </div>
+
+    {% if config.showAllergenKey and summary.allergensPresent %}
+        <details class="amb-key">
+            <summary>Allergen key</summary>
+            <ul>
+                {% for code, label in summary.allergensPresent %}
+                    <li>{{ label }}</li>
+                {% endfor %}
+            </ul>
+            <p>Allergens follow the 14 allergens that must be declared under EU/UK food law.</p>
+        </details>
+    {% endif %}
+
+    <p class="amb-disclaimer">{{ config.disclaimer }}</p>
+</section>
